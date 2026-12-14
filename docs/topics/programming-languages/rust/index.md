@@ -9,7 +9,7 @@ Notes and experiments about Rust.
 
 ## Articles
 
-- [Getting Started]({{ '/topics/programming-languages/rust/getting-started.html' | relative_url }})
+- [Getting started]({{ '/topics/programming-languages/rust/getting-started.html' | relative_url }})
 - [Variables and Mutability]({{ '/topics/programming-languages/rust/variables-and-mutability.html' | relative_url }})
 - [Data Types]({{ '/topics/programming-languages/rust/data-types.html' | relative_url }})
 - [Functions]({{ '/topics/programming-languages/rust/functions.html' | relative_url }})

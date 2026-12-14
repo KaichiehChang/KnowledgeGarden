@@ -58,7 +58,6 @@ An `if` expression without an `else` branch expects its branch blocks to evaluat
 
 ```rust
 // Invalid: the branch evaluates to an integer.
-let condition = true;
 if condition {
     5
 }
@@ -66,7 +65,6 @@ if condition {
 
 ```rust
 // Valid: the branch evaluates to ().
-let condition = true;
 if condition {
     5;
 }
@@ -164,7 +162,7 @@ for element in a {
 }
 ```
 
-This form avoids indexing mistakes when the goal is to visit each element. Rust's [ownership and borrowing rules]({{ '/topics/programming-languages/rust/ownership-and-borrowing.html' | relative_url }}) determine whether iteration moves, copies, or borrows values.
+This form avoids indexing mistakes when the goal is to visit each element. Rust's ownership rules determine whether iteration moves, copies, or borrows values; those rules will be discussed later.
 
 Ranges can also generate a sequence of values without explicitly updating a counter.
 

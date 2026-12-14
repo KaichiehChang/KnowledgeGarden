@@ -61,7 +61,7 @@ Integer overflow occurs when the mathematical result of an operation cannot be r
 
 For example, adding 1 to the maximum `u8` value of 255 produces a mathematical result of 256, which is outside the representable range of `u8`.
 
-Cargo's `dev` profile enables integer overflow checks by default, so an overflowing addition at runtime causes a panic. The `release` profile disables these checks by default, so ordinary overflowing addition wraps around. These defaults can be changed through compiler or Cargo profile settings.
+Cargo's default debug profile enables integer overflow checks, so an overflowing addition at runtime causes a panic. Its default release profile disables these checks, so ordinary overflowing addition wraps around. These defaults can be changed through compiler or Cargo profile settings.
 
 Overflow during required compile-time constant evaluation is a compilation error. Integer division by zero and signed integer division overflow cause a panic at runtime regardless of the overflow-check setting.
 
@@ -184,7 +184,7 @@ Array elements are stored contiguously. An ordinary local array is typically sto
 
 #### Accessing Array Elements
 
-Arrays use zero-based indexing, and elements are accessed using square brackets (`[]`).
+Arrays use zero-based indexing, and elements are accessed using square brackets ([]).
 
 ```rust
 let arr = [10, 20, 30];
@@ -208,7 +208,6 @@ Bounds checking is one of the mechanisms Rust uses to uphold memory safety. The 
 ## References
 
 - [The Rust Programming Language — Data Types](https://doc.rust-lang.org/book/ch03-02-data-types.html)
-- [The Cargo Book — Profiles](https://doc.rust-lang.org/cargo/reference/profiles.html)
 - [Rust Standard Library — `u8` and Integer Methods](https://doc.rust-lang.org/std/primitive.u8.html)
 - [The Rust Reference — Type Layout](https://doc.rust-lang.org/reference/type-layout.html)
 - [The Rust Reference — Array and Index Expressions](https://doc.rust-lang.org/reference/expressions/array-expr.html)

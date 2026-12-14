@@ -411,13 +411,13 @@ A dangling reference would refer to data that is no longer valid, for example af
 The following function does not compile:
 
 ```rust
-fn dangling() -> &'static String {
+fn dangling() -> &String {
     let text = String::from("hello");
     &text
 }
 ```
 
-The return type promises a reference valid for the entire program (`'static`). The local `String` is dropped when the function returns. No lifetime annotation can make that local string survive the function's return.
+The function attempts to return a reference to a locally owned `String` that would be dropped when the function returns. No lifetime annotation can make that local string survive the function's return.
 
 One solution is to return the owned value instead:
 
@@ -457,7 +457,7 @@ let second = &text[6..11];
 println!("{first}, {second}"); // Hello, World
 ```
 
-A range of the form `start..end` represents the half-open interval `[start, end)`. The length of the selected range is `end - start`.
+A range of the form start..end represents the half-open interval [start, end). The length of the selected range is end - start.
 
 ```text
 Byte index:  0   1   2   3   4   5   6   7   8   9  10
@@ -475,7 +475,7 @@ The range syntax also supports omitted bounds:
 | `&text[..]` | `&text[0..text.len()]` |
 | `&text[0..=4]` | `&text[0..5]` |
 
-String slice indices represent **byte offsets**. For `start..end`, the bounds must satisfy `start <= end <= text.len()` and both must fall on UTF-8 character boundaries. For an inclusive end (`..=end`), the boundary check applies to `end + 1`. Invalid ranges cause a panic when used for indexing.
+String slice indices represent **byte offsets**, not character positions. Both bounds must be within the string and fall on UTF-8 character boundaries. Otherwise, slicing with the indexing syntax panics at runtime.
 
 ```rust
 let text = "éclair";
